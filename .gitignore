@@ -1,0 +1,17 @@
+# Build
+build/
+
+# Environment
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Puzzle inputs (don't share these per AoC guidelines)
+data/
+
+# Python
+__pycache__/
+*.pyc
