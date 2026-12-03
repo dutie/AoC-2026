@@ -1,7 +1,6 @@
 #include "solution.hpp"
 #include "common/registry.hpp"
 #include "common/utils.hpp"
-#include <algorithm>
 
 namespace aoc::y2026 {
 

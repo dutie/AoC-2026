@@ -7,6 +7,7 @@
 #include <fstream>
 #include <iomanip>
 #include <stdexcept>
+#include <algorithm>
 
 namespace aoc {
 
