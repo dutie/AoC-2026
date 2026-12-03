@@ -4,6 +4,8 @@ A minimal scaffolding tool for solving Advent of Code puzzles in C++17.
 
 <!--- advent_readme_stars table --->
 <!--- advent_readme_stars table --->
+<!--- advent_readme_stars table --->
+<!--- End advent_readme_stars table --->
 
 ## Quick Start
 
