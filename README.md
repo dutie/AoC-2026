@@ -3,6 +3,13 @@
 A minimal scaffolding tool for solving Advent of Code puzzles in C++17.
 
 <!--- advent_readme_stars table --->
+## 2026 Results
+
+| Day | Part 1 | Part 2 |
+| :---: | :---: | :---: |
+| [Day 1](https://adventofcode.com/2026/day/1) | ⭐ | ⭐ |
+| [Day 2](https://adventofcode.com/2026/day/2) | ⭐ | ⭐ |
+| [Day 3](https://adventofcode.com/2026/day/3) | ⭐ | ⭐ |
 <!--- advent_readme_stars table --->
 <!--- advent_readme_stars table --->
 <!--- End advent_readme_stars table --->
