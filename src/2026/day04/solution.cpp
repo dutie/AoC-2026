@@ -3,35 +3,22 @@
 #include "common/utils.hpp"
 
 namespace aoc::y2026 {
-    
+
 uint32_t fewest_instructions(const std::string& barcode) {
-    uint32_t fewest = 0;
-
-    size_t barcode_length = barcode.size(); // max cost
-
-    for (size_t group = 1; group <= barcode_length; ++group) {
-        bool is_consistent = true;
-        for (size_t i = 0; i<barcode_length; ++i){
-            for(size_t j = 0; j < barcode_length; ++j){
-                if(i + (j*group) >= barcode_length){
-                    break;
-                }
-                if(barcode[i] == '?' || barcode[(i+(j*group))] == '?'){
-                    continue;
-                }
-                if(barcode[i] != barcode[(i+(j*group))]){
-                    is_consistent = false;
-                    break;
-                }
-            }
+    const size_t barcode_length = barcode.size();
+    for (size_t group = 1; group < barcode_length; ++group) {
+        std::string slot(group, '?');
+        bool ok = true;
+        for (size_t i = 0; i < barcode_length && ok; ++i) {
+            const char c = barcode[i];
+            if (c == '?') continue;
+            char& s = slot[i % group];
+            if (s == '?') s = c;
+            else if (s != c) ok = false;
         }
-        if (is_consistent){
-            return group;
-        }
+        if (ok) return group;
     }
-
-
-    return fewest;
+    return barcode_length;
 }
 
 std::string Day04::part1(const std::string& input) {
@@ -49,17 +36,11 @@ std::string Day04::part1(const std::string& input) {
 std::string Day04::part2(const std::string& input) {
     auto lines = split(input);
 
-    uint32_t sumFewest = 0;
-    std::string clean = "";
-
-    for(auto line : lines) {
-
-        line.erase(std::remove(line.begin(), line.end(), '\n'), line.cend());
-        clean.append(line);
+    std::string clean;
+    for (char c : input) {
+        if (c != '\n' && c != '\r') clean += c;
     }
-    sumFewest = fewest_instructions(clean);
-
-    return std::to_string(sumFewest);
+    return std::to_string(fewest_instructions(clean));
 }
 
 REGISTER_SOLUTION(Day04)
